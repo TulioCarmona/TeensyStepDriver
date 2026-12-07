@@ -29,6 +29,7 @@
 
 #include <Arduino.h>
 #include <TeensyTimerTool.h>
+#include <util/atomic.h>
 
 using namespace TeensyTimerTool;
 
@@ -124,5 +125,9 @@ private:
     //void _stepBackward();
     //void _updateTimerPeriod(float stepsPerSec);
     void _startMove();
+    // Called with interrupts disabled.
+	// Returns true when the motor needs to start or restart.
+	bool _prepareRestart(bool forward);
+	void _finishStepPulse(); // Must be called with interrupts disabled.
 
 };
